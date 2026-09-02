@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sean Coath</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Monoton&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="icon" type="image/png" href="img/nd.png">
+  <style>
+    html, body {
+      margin: 0;
+    }
+    .space-mono-regular {
+      font-family: "Space Mono", monospace;
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    .banner {
+      position: relative;
+      background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("./img/banner-image.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .social-links {
+      position: absolute;
+      bottom: 15px;
+      left: 20px;
+      display: flex;
+      gap: 25px;
+    }
+
+    .social-links a {
+      color: white;
+      font-size: 1.8rem;
+      transition: transform 0.3s ease, color 0.3s ease;
+      text-decoration: none;
+    }
+
+    .social-links a:hover {
+      color: #b3d4fc;
+      transform: scale(1.1);
+    }
+
+    .banner-nav {
+      position: absolute;
+      bottom: 20px;
+      right: 25px; /* Pinned to the right */
+      display: flex;
+      gap: 30px;
+    }
+
+    .banner-nav a {
+      color: white;
+      text-decoration: none;
+      font-family: "Space Mono", monospace;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      transition: color 0.3s ease;
+    }
+
+    .banner-nav a:hover {
+      color: #b3d4fc;
+    }
+
+    .nd-link {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      z-index: 10; /* Ensures it stays above the banner background */
+    }
+
+    .nd-link img {
+      height: 50px; /* Adjust height based on your specific PNG logo */
+      width: auto;
+      opacity: 0.8;
+    }
+
+    .nd-link:hover {
+      transform: scale(1.05);
+      opacity: 1;
+    }
+
+    .resume-link {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: white;
+      text-decoration: none;
+      font-family: "Space Mono", monospace;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      transition: transform 0.3s ease, color 0.3s ease;
+      z-index: 10;
+    }
+
+    .resume-link i {
+      font-size: 1.2rem;
+    }
+
+    .resume-link:hover {
+      color: #b3d4fc;
+      transform: scale(1.05);
+    }
+
+    .banner__text {
+      line-height: 1.4;
+      font-family: "Monoton", sans-serif;
+      text-align: center;
+      font-size: 4rem;
+      color: white;
+    }
+
+    .about-section {
+      padding: 10px 20px;
+      background-color: white;
+    }
+
+    .about-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .about-content {
+      flex: 2; /* Takes up more space than the image */
+      font-family: "Space Mono", monospace;
+      color: #333;
+    }
+
+    .about-content h2 {
+      font-family: "Space Mono", monospace;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      color: #333;
+    }
+
+    .location-tag {
+      font-family: "Space Mono", monospace;
+      font-size: 1rem;
+      color: #666; /* A subtle gray to differentiate from the header */
+      margin-top: -10px; /* Pulls it closer to the "About Me" header */
+      margin-bottom: 20px; /* Adds space before the paragraph text starts */
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 1px;
+    }
+
+    .location-tag i {
+      color: #002b5b; /* Matches your Notre Dame Navy color */
+    }
+
+    .about-image {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .about-image img {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%; /* Makes it a circle */
+      object-fit: cover; /* Prevents image stretching */
+      border: 5px solid #333;
+    }
+
+    .education-section {
+      padding: 10px 20px;
+      background-color: #fff;
+      font-family: "Space Mono", monospace;
+      overflow-x: hidden;
+    }
+
+    .edu-pipeline {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start; /* Aligns markers to a single imaginary line */
+      justify-content: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-top: 20px;
+    }
+
+    .edu-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 350px;
+    }
+
+    .node-box {
+      border: 2px solid #333;
+      padding: 15px;
+      text-align: center;
+      background: white;
+      margin-bottom: 20px;
+      min-height: 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .main-box {
+      border-color: #002b5b; /* Notre Dame Navy */
+      background: #f8faff;
+      box-shadow: 4px 4px 0px #002b5b;
+    }
+
+    .node-marker {
+      width: 16px;
+      height: 16px;
+      background: #333;
+      border-radius: 50%;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .node-marker.highlight {
+      background: #002b5b;
+      box-shadow: 0 0 10px rgba(0,43,91,0.5);
+    }
+
+    .edu-path-horizontal {
+      flex-grow: 1;
+      height: 2px;
+      background: repeating-linear-gradient(
+        to right,
+        #333,
+        #333 5px,
+        transparent 5px,
+        transparent 10px
+      );
+      margin-top: 127px; /* Align with the vertical center of markers */
+      min-width: 50px;
+    }
+
+    .node-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: #888;
+      letter-spacing: 2px;
+    }
+
+    .edu-tags {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 15px;
+      max-width: 320px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .edu-tags span {
+      background: #002b5b;
+      color: white;
+      font-size: 0.65rem;
+      padding: 8px 10px;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 35px;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    /* Responsive Mobile Layout */
+    @media (max-width: 800px) {
+      .edu-pipeline {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .edu-path-horizontal {
+        width: 2px;
+        height: 40px;
+        margin: 10px 0;
+        background: repeating-linear-gradient(to bottom, #333, #333 5px, transparent 5px, transparent 10px);
+      }
+
+      .edu-node {
+        width: 100%;
+      }
+    }
+
+    .cert-banner a {
+      display: flex;
+      align-items: center;
+      transition: transform 0.3s ease;
+    }
+
+    .cert-banner a:hover {
+      transform: scale(1.1);
+    }
+    .cert-banner {
+      background-color: #333;
+      padding: 20px 40px; /* More horizontal padding for desktop */
+      display: flex;
+      flex-direction: row; /* Desktop is a single row */
+      justify-content: center; /* Centers the whole group */
+      align-items: center;
+      gap: 30px;
+    }
+
+    .cert-inline-text {
+      color: white;
+      font-family: "Space Mono", monospace;
+      text-transform: uppercase;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      white-space: nowrap; /* Prevents "Certifications" from wrapping */
+    }
+
+    .cert-icons-row {
+      display: flex;
+      flex-direction: row;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .cert-banner img {
+      height: 100px;
+      width: auto;
+      opacity: 0.9;
+    }
+
+    .terminal-section {
+      padding: 20px 20px 40px 20px;
+      background-color: white;
+      display: flex;
+      justify-content: center;
+    }
+
+    .terminal-window {
+      width: 100%;
+      max-width: 800px;
+      background-color: #1e1e1e;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      overflow: hidden;
+      font-family: "Space Mono", monospace;
+    }
+
+    .terminal-header {
+      background-color: #333;
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot { height: 12px; width: 12px; border-radius: 50%; }
+    .red { background-color: #ff5f56; }
+    .yellow { background-color: #ffbd2e; }
+    .green { background-color: #27c93f; }
+
+    .terminal-title {
+      color: #aaa;
+      font-size: 0.8rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .terminal-body {
+      padding: 25px;
+      color: #f8f8f2;
+      caret-color: transparent;
+    }
+
+    .command {
+      color: #50fa7b;
+      margin-bottom: 20px;
+      caret-color: transparent;
+    }
+
+    .skills-output {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .skill-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1rem;
+      color: #8be9fd; /* A clean cyan color */
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      height: 1.2rem;
+      background-color: #f8f8f2;
+      animation: blink 1s infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .coursework-section {
+      padding: 10px 20px;
+      background-color: white;
+      font-family: "Space Mono", monospace;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .course-category h3 {
+      border-bottom: 2px solid #333;
+      padding-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .course-category ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    .course-category li {
+      margin: 10px 0;
+      font-size: 0.95rem;
+    }
+
+    .experience-section {
+      padding: 60px 20px;
+      background-color: #f8f9fa; /* Slightly darker to separate from Projects */
+      border-top: 1px solid #eaeaea;
+      border-bottom: 1px solid #eaeaea;
+      font-family: "Space Mono", monospace;
+    }
+
+    .experience-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .experience-container h2 {
+      font-size: 2.5rem;
+      text-transform: uppercase;
+      margin-bottom: 60px;
+      text-align: center;
+    }
+
+    /* The vertical line */
+    .timeline {
+      position: relative;
+      padding-left: 50px; /* Space for the line on the left */
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 5px; /* Position of the line */
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background-color: #333;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 50px;
+    }
+
+    /* The circle on the line */
+    .timeline-dot {
+      position: absolute;
+      left: -51px; /* Align with the vertical line */
+      top: 5px;
+      width: 14px;
+      height: 14px;
+      background-color: #002b5b; /* Notre Dame Navy */
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px #333;
+      z-index: 2;
+    }
+
+    .timeline-content {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 5px 5px 0px #eee; /* Sharp shadow for a tech feel */
+      border: 1px solid #ddd;
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .timeline-header h3 {
+      margin: 0;
+      font-size: 1.3rem;
+      color: #333;
+    }
+
+    .timeline-date {
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .timeline-org {
+      font-weight: bold;
+      color: #002b5b;
+      margin: 5px 0 15px 0;
+    }
+
+    .timeline-bullets {
+      padding-left: 20px;
+      margin: 0;
+      list-style-type: square;
+    }
+
+    .timeline-bullets li {
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #444;
+    }
+
+    /* --- NEW PROJECTS SECTION CSS --- */
+    .projects-section {
+      padding: 80px 20px;
+      background-color: #ffffff; /* Contrast against the Experience section */
+      font-family: "Space Mono", monospace;
+    }
+
+    .projects-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .projects-container h2 {
+      font-size: 2.5rem;
+      text-transform: uppercase;
+      margin-bottom: 50px;
+      text-align: center;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+    }
+
+    .project-card {
+      border: 2px solid #333;
+      border-radius: 8px;
+      padding: 25px;
+      background-color: #fff;
+      box-shadow: 6px 6px 0px #002b5b; /* Ties into your ND color scheme */
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .project-card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: #333;
+      font-size: 1.4rem;
+    }
+
+    .project-card p {
+      color: #444;
+      line-height: 1.5;
+      flex-grow: 1; /* Pushes the button to the bottom evenly */
+      margin-bottom: 20px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .project-tags span {
+      background-color: #f2f2f2;
+      color: #333;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid #ddd;
+    }
+
+    .project-link {
+      display: inline-block;
+      text-align: center;
+      background-color: #002b5b;
+      color: white;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 4px;
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .project-link:hover {
+      background-color: #001a38;
+    }
+
+    @media (max-width: 650px) {
+      .banner {
+        flex-direction: column;
+        min-height: auto;
+        padding: 40px 20px;
+        text-align: center;
+      }
+      .nd-link,
+      .social-links,
+      .banner-nav {
+        position: static;
+        margin: 10px auto;
+        justify-content: center;
+        width: 100%;
+      }
+      .resume-link {
+        position: static;
+        margin: 10px auto;
+        justify-content: center;
+        width: 100%;
+      }
+      .nd-link { order: 1; }
+      .banner__content { order: 2; }
+      .social-links { order: 3; }
+      .banner-nav { order: 4; }
+      .resume-link {order: 5; }
+
+      .cert-banner {
+        flex-direction: column;
+        gap: 20px;
+        padding: 30px 20px;
+      }
+
+      .banner__text {
+        font-size: 2.8rem;
+        margin: 10px 0;
+      }
+
+      .banner-nav {
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .banner-nav a {
+        font-size: 0.8rem;
+      }
+
+      .about-container {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 30px;
+      }
+
+      .about-content h2 {
+        font-size: 2rem;
+      }
+
+      .about-image img {
+        width: 200px;
+        height: 200px;
+      }
+
+      .cert-banner {
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 20px;
+      }
+
+      .timeline { padding-left: 30px; }
+      .timeline::before { left: 0; }
+      .timeline-dot { left: -36px; }
+      .timeline-header { flex-direction: column; }
+    }
+
+  </style>
+
+<body>
+<div class="banner">
+  <div class="banner__content">
+    <div class="banner__text">
+      Sean &nbsp; Coath
+    </div>
+  </div>
+  <a href="https://altech.nd.edu/programs/ba-in-computer-science/" target="_blank" class="nd-link">
+    <img src="img/nd.png" alt="University of Notre Dame" title="University of Notre Dame">
+  </a>
+
+  <a href="img/COATH_RESUME.pdf" target="_blank" class="resume-link" title="Download Resume">
+    <i class="fa-solid fa-file-pdf"></i> Resume
+  </a>
+
+  <div class="social-links">
+    <a href="mailto:scoath@nd.edu"><i class="fa-solid fa-envelope"></i></a>
+    <a href="https://www.linkedin.com/in/sean-coath/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+    <a href="https://github.com/SeanCoa" target="_blank"><i class="fa-brands fa-github"></i></a>
+    <a href="https://lucyinstitute.nd.edu/" target="_blank"><i class="fa-solid fa-microscope"></i></a>
+  </div>
+
+  <nav class="banner-nav">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+  </nav>
+</div>
+
+<section id="about" class="about-section">
+  <div class="about-container">
+    <div class="about-content">
+      <h2><u>About Me</u></h2>
+      <div class="location-tag">
+        <i class="fa-solid fa-location-dot"></i> Greater Chicago Area, IL
+      </div>
+      <p>
+        I'm a second-year student at the University of Notre Dame pursuing a
+        double major in Computer Science and Philosophy of Science & Mathematics, with a minor in Mathematics.
+        Through my membership in the Glynn Family Honors Program, I collaborate closely with distinguished
+        faculty in small-group settings and will complete an extended thesis in my senior year.
+      </p>
+      <p>
+        This past summer, I provided technical guidance to a digital humanities project as a research
+        assistant with the Notre Dame History Department.
+        Additionally, I worked as an AI Trainer with the Handshake AI Fellowship to optimize LLM performance
+        for Fortune 500 companies.
+        I am now pursuing research as
+        an AI developer with Notre Dame's Data Inference &
+        Analytics Learning (DIAL) Lab.
+      </p>
+      <p>
+        In my spare time, I enjoy tutoring high school students preparing for standardized tests and
+        playing tuba in the ND Marching Band and ND Symphony Orchestra.
+      </p>
+    </div>
+    <div class="about-image">
+      <img src="img/headshot.png" alt="Sean Coath Headshot">
+    </div>
+  </div>
+</section>
+
+<section id="languages" class="terminal-section">
+  <div class="terminal-window">
+    <div class="terminal-header">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+      <span class="terminal-title">bash — 80x24 (My Technical Proficiencies)</span>
+    </div>
+    <div class="terminal-body">
+      <p class="command">sean@nd:~$ list-skills --programming</p>
+      <div class="skills-output">
+        <div class="skill-item"><i class="fa-brands fa-c"></i> C</div>
+        <div class="skill-item"><i class="fa-brands fa-python"></i> Python</div>
+        <div class="skill-item"><i class="fa-brands fa-html5"></i> HTML5</div>
+        <div class="skill-item"><i class="fa-brands fa-css3"></i> CSS3</div>
+        <div class="skill-item"><i class="fa-brands fa-git-alt"></i> Git</div>
+        <div class="skill-item"><i class="fa-brands fa-linux"></i> Linux</div>
+      </div>
+      <p class="command">sean@nd:~$ <span class="cursor">|</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="education-section">
+  <div class="education-container">
+    <h2>Education</h2>
+    <div class="edu-pipeline">
+
+      <div class="edu-node">
+        <div class="node-box">
+          <h3>Notre Dame College Prep</h3>
+          <p>High School Diploma, Honors</p>
+          <div class="edu-tags">
+            <span>Valedictorian</span>
+            <span>11 AP Courses</span>
+            <span>35 ACT</span>
+            <span>National Merit Commended</span>
+          </div>
+        </div>
+        <div class="node-marker"></div>
+        <div class="node-label">August 2021 - May 2025</div>
+      </div>
+
+      <div class="edu-path-horizontal"></div>
+
+      <div class="edu-node">
+        <div class="node-box main-box">
+          <h3>University of Notre Dame</h3>
+          <p class="degree">B.A. CS & Philosophy, Mathematics Minor</p>
+          <div class="edu-tags">
+            <span>Glynn Family Honors</span>
+            <span>Dean's List</span>
+          </div>
+        </div>
+        <div class="node-marker highlight"></div>
+        <div class="node-label">August 2025 - May 2029</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="coursework" class="coursework-section">
+  <div class="coursework-container">
+    <h2>Relevant Coursework</h2>
+    <p>* : in progress</p>
+    <div class="course-grid">
+      <div class="course-category">
+        <h3>Computer Science</h3>
+        <ul>
+          <li>Fundamentals of Computing</li>
+          <li>Data Structures*</li>
+          <li>Software & Systems Programming*</li>
+        </ul>
+      </div>
+      <div class="course-category">
+        <h3>Mathematics</h3>
+        <ul>
+          <li>Calculus I-III</li>
+          <li>Linear Algebra</li>
+          <li>Discrete Mathematics</li>
+        </ul>
+      </div>
+      <div class="course-category">
+        <h3>Philosophy</h3>
+        <ul>
+          <li>Honors Philosophy Seminar</li>
+          <li>Formal Logic*</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!---
+<div class="cert-banner">
+  <span class="cert-inline-text">Certifications:</span>
+  <div class="cert-icons-row">
+    <a href="https://www.lpi.org/..." target="_blank">
+      <img src="img/LPI.png" alt="LPI Linux Essentials">
+    </a>
+    <a href="https://aws.amazon.com/..." target="_blank">
+      <img src="img/CloudPractitioner.png" alt="AWS Cloud Practitioner">
+    </a>
+    <a href="https://aws.amazon.com/..." target="_blank">
+      <img src="img/SolutionsArchitect.png" alt="AWS Solutions Architect">
+    </a>
+  </div>
+</div>
+--->
+
+<section id="experience" class="experience-section">
+  <div class="experience-container">
+    <h2><u>Experience</u></h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-header">
+            <h3>AI Research Assistant</h3>
+            <span class="timeline-date">August 2026 – Present</span>
+          </div>
+          <p class="timeline-org">Data Inference & Analytics Learning (DIAL) Lab</p>
+          <ul class="timeline-bullets">
+            <li>Working under Dr. Chawla to develop Responsible, Inclusive, Safe, & Ethical (RISE) AI frameworks.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-header">
+            <h3>Research Assistant & Technical Developer</h3>
+            <span class="timeline-date">May 2026 – September 2026</span>
+          </div>
+          <p class="timeline-org">University of Notre Dame Department of History</p>
+          <ul class="timeline-bullets">
+            <li>Built an interactive AI-powered GIS visualization of the history of science for an
+              upcoming ND course (Spring 2027), mapping the careers, education paths, and networks of scientists
+              across volumes of biographical sources.</li>
+            <li>Engineered an LLM extraction pipeline (Web scraping, Anthropic API, Geocoding) that structures biographical
+              entries into a geospatial database, with an automated validation layer to flag errors, quantify extraction uncertainty,
+              and ensure consistency.</li>
+            <li>Architected a web-based framework (HTML/JS) to deploy data visualizations that facilitate discovery for students and researchers.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-header">
+            <h3>AI Reinforcement Learning & Application Intergration Task Reviewer</h3>
+            <span class="timeline-date">May 2026 – September 2026</span>
+          </div>
+          <p class="timeline-org">Handshake AI Fellowship</p>
+          <ul class="timeline-bullets">
+            <li>Developed and evaluated domain-specific prompts to assess lingering performance
+              weaknesses of LLMs for multiple Fortune 500 tech companies.</li>
+            <li>Analyzed LLM outputs for accuracy, clarity, and depth in specialized subfields.</li>
+            <li>Completed over 1000 approved tasks across various projects.</li>
+            <li>Promoted to Task Reviewer on 25,000+ member projects due to strong performance.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!---
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-header">
+            <h3>ACT/SAT Tutor</h3>
+            <span class="timeline-date">June 2026 - Present</span>
+          </div>
+          <p class="timeline-org">Tried & True Tutoring</p>
+          <ul class="timeline-bullets">
+            <li>ONE.</li>
+            <li>TWO.</li>
+            <li>THREE.</li>
+          </ul>
+        </div>
+      </div>
+      --->
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-header">
+            <h3>Research Computing Scholar</h3>
+            <span class="timeline-date">June 2023</span>
+          </div>
+          <p class="timeline-org">University of Notre Dame Center for Research Computing</p>
+          <ul class="timeline-bullets">
+            <li>Participated in pre-college program, designing technical architecture for an
+              AI-driven college recommendation service</li>
+            <li>Studied data-intensive scientific modeling, distributed clusters, and enterprise-level systems.</li>
+            <li>Researched ethical constraints of student data privacy when analyzing open-source educational databases.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-header">
+            <h3>Completed My First Programming Project at Age 9</h3>
+            <span class="timeline-date">2016</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="projects-section">
+  <div class="projects-container">
+    <h2><u>Projects</u></h2>
+    <div class="project-grid">
+
+      <div class="project-card">
+        <h3>2D Golf Simulation Engine</h3>
+        <div class="project-tags">
+          <span>C</span>
+          <span>X11</span>
+          <span>Linux</span>
+          <span>Physics Simulation</span>
+        </div>
+        <p>A custom 2D golf simulation game built entirely in C. Features a ground-up physics engine, custom level editor, and specialized low-level graphics rendering within a Linux environment.</p>
+
+        <a href="golf-engine.html" class="project-link">Available Soon</a>
+      </div>
+
+      <div class="project-card">
+        <h3>Biographical Data Mapper</h3>
+        <div class="project-tags">
+          <span>Python</span>
+          <span>HTML/JS</span>
+          <span>GIS</span>
+          <span>Web Scraping</span>
+          <span>Geocoding</span>
+          <span>Database Engineering</span>
+          <span>AI APIs</span>
+        </div>
+        <p>A specialized research tool that offers various solutions for history of science visualizations.</p>
+
+        <a href="webmap.html" class="project-link">View Visualization</a>
+      </div>
+
+      <div class="project-card">
+        <h3><i>Jeopardy!</i> Game Engine</h3>
+        <div class="project-tags">
+          <span>Python</span>
+          <span>Pygame</span>
+          <span>gTTS</span>
+          <span>Web Scraping</span>
+        </div>
+        <p>A playable replica of the game show <i>Jeopardy!</i> drawing from a database of every clue
+        asked in the show's history (~500,000 datapoints). Features Pygame for graphics, sound effects, AI-generated voice playback, & procedural animation.</p>
+
+        <a href="jeopardy.html" class="project-link">Available Soon</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
